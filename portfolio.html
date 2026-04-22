@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduPortfolio - Add Profile</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: white;
+}
+
+/* HEADER */
+header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: #020617;
+}
+
+header h2 {
+  font-weight: 600;
+}
+
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #38bdf8;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #a78bfa;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  background: linear-gradient(90deg, #38bdf8, #a78bfa);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin-top: 10px;
+  color: #94a3b8;
+}
+
+/* FORM CONTAINER */
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 20px;
+}
+
+.form-box {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+/* INPUTS */
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  background: #f1f5f9;
+}
+
+/* BUTTON */
+button {
+  margin-top: 10px;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #a78bfa;
+  color: white;
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  margin-top: 40px;
+  padding: 20px;
+  color: #94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>EduPortfolio</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="portfolio.html">Add Profile</a>
+    <a href="teachers.html">Teachers</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Teacher Digital Portfolio System</h1>
+  <p>Showcase and manage professional teaching profiles</p>
+</section>
+
+<div class="container">
+  <div class="form-box">
+    <h3>Add Teacher Profile</h3>
+
+    <input type="text" id="name" placeholder="Full Name">
+    <input type="text" id="position" placeholder="Position">
+    <textarea id="cv" placeholder="Short CV"></textarea>
+    <input type="text" id="courses" placeholder="Courses (comma separated)">
+    <input type="text" id="achievements" placeholder="Achievements">
+    
+    <input type="file" id="photo">
+
+    <button onclick="saveProfile()">Add Profile</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 EduPortfolio System</p>
+</footer>
+
+<script>
+function saveProfile(){
+  const name = document.getElementById('name').value;
+  const position = document.getElementById('position').value;
+  const cv = document.getElementById('cv').value;
+  const courses = document.getElementById('courses').value;
+  const achievements = document.getElementById('achievements').value;
+  const photoInput = document.getElementById('photo');
+
+  const reader = new FileReader();
+
+  reader.onload = function(){
+    const teacher = {
+      name,
+      position,
+      cv,
+      courses,
+      achievements,
+      photo: reader.result
+    };
+
+    let teachers = JSON.parse(localStorage.getItem('teachers')) || [];
+    teachers.push(teacher);
+    localStorage.setItem('teachers', JSON.stringify(teachers));
+
+    alert("Profile added!");
+  };
+
+  if(photoInput.files[0]){
+    reader.readAsDataURL(photoInput.files[0]);
+  } else {
+    reader.onload();
+  }
+}
+</script>
+
+</body>
+</html>
