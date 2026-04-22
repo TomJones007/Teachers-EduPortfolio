@@ -74,15 +74,15 @@
 <nav>
   <h2>EduPortfolio</h2>
   <div class="nav_div">
-    <a href="index.html">Home</a>
-    <a href="portfolio.html">Add Profile</a>
-    <a href="teachers.html">Teachers</a>
+    <a href="index.html">Uy</a>
+    <a href="portfolio.html">Profil Qo'shish</a>
+    <a href="teachers.html">O'qituvchilar</a>
   </div>
 </nav>
 
 <main>
 
-<h1 style="text-align:center; margin-top:40px;">Teachers</h1>
+<h1 style="text-align:center; margin-top:40px;">O'qituvchilar</h1>
 
 <div class="teachers-container" id="teachersList"></div>
 
@@ -91,7 +91,7 @@
 </main>
 
 <footer>
-  <p>© 2026 EduPortfolio System</p>
+  <p>© 2026 EduPortfolio Tizimi</p>
 </footer>
 
 <script>
@@ -100,18 +100,29 @@ const emptyState = document.getElementById("emptyState");
 
 // Default demo teachers (5 cards)
 const demoTeachers = [
-  {name:"Dr. Sarah Johnson",position:"Senior Lecturer",cv:"PhD in Education, 12 years experience",courses:"Pedagogy, Psychology",achievements:"Best Teacher 2022"},
-  {name:"Michael Brown",position:"Assistant Professor",cv:"MSc Computer Science",courses:"Programming, Databases",achievements:"Research Grant Winner"},
-  {name:"Anna Petrova",position:"English Teacher",cv:"TESOL Certified",courses:"English, Literature",achievements:"Top IELTS Instructor"},
-  {name:"Ali Karimov",position:"Math Teacher",cv:"10 years experience",courses:"Algebra, Calculus",achievements:"Olympiad Coach"},
-  {name:"Diana Lee",position:"Physics Lecturer",cv:"PhD Physics",courses:"Mechanics, Thermodynamics",achievements:"15 Publications"},
-  {name:"John Smith",position:"History Teacher",cv:"MA History",courses:"World History",achievements:"Best Lecturer 2021"},
-  {name:"Emily Davis",position:"Biology Teacher",cv:"MSc Biology",courses:"Genetics, Ecology",achievements:"Science Award"},
-  {name:"Robert Wilson",position:"Chemistry Teacher",cv:"PhD Chemistry",courses:"Organic Chemistry",achievements:"Lab Innovation Award"},
-  {name:"Sophia Kim",position:"IT Lecturer",cv:"MSc IT",courses:"Web Dev, AI",achievements:"Tech Mentor"},
-  {name:"David Clark",position:"Economics Teacher",cv:"MBA",courses:"Micro, Macro",achievements:"Top Analyst"},
-  {name:"Olivia Garcia",position:"Art Teacher",cv:"Fine Arts Degree",courses:"Drawing, Design",achievements:"Exhibition Winner"},
-  {name:"James Anderson",position:"PE Teacher",cv:"Sports Science",courses:"Fitness, Training",achievements:"Coach of the Year"}
+  {name:"Dr. Dilshod Karimov", position:"Katta o‘qituvchi", cv:"Pedagogika fanlari doktori, 12 yillik tajriba", courses:"Pedagogika, Psixologiya", achievements:"2022-yil Eng yaxshi o‘qituvchi"},
+  
+  {name:"Akmal Raxmatov", position:"Dotsent", cv:"Kompyuter fanlari magistri", courses:"Dasturlash, Ma’lumotlar bazasi", achievements:"Ilmiy grant sohibi"},
+  
+  {name:"Malika Ismoilova", position:"Ingliz tili o‘qituvchisi", cv:"TESOL sertifikatiga ega", courses:"Ingliz tili, Adabiyot", achievements:"IELTS bo‘yicha yetakchi o‘qituvchi"},
+  
+  {name:"Jasur Tursunov", position:"Matematika o‘qituvchisi", cv:"10 yillik ish tajribasi", courses:"Algebra, Matematik analiz", achievements:"Olimpiada murabbiyi"},
+  
+  {name:"Nigora Abdullayeva", position:"Fizika o‘qituvchisi", cv:"Fizika fanlari doktori", courses:"Mexanika, Termodinamika", achievements:"15 ta ilmiy maqola muallifi"},
+  
+  {name:"Bekzod Yuldashev", position:"Tarix o‘qituvchisi", cv:"Tarix bo‘yicha magistr", courses:"Jahon tarixi", achievements:"2021-yil Eng yaxshi o‘qituvchi"},
+  
+  {name:"Zarina Qodirova", position:"Biologiya o‘qituvchisi", cv:"Biologiya magistri", courses:"Genetika, Ekologiya", achievements:"Fan bo‘yicha mukofot sohibi"},
+  
+  {name:"Otabek Xudoyberdiyev", position:"Kimyo o‘qituvchisi", cv:"Kimyo fanlari doktori", courses:"Organik kimyo", achievements:"Laboratoriya innovatsiyasi mukofoti"},
+  
+  {name:"Sevara Kim", position:"IT o‘qituvchisi", cv:"Axborot texnologiyalari magistri", courses:"Veb dasturlash, Sun’iy intellekt", achievements:"Texnologiya mentori"},
+  
+  {name:"Sherzod Qosimov", position:"Iqtisodiyot o‘qituvchisi", cv:"MBA darajasi", courses:"Mikroiqtisodiyot, Makroiqtisodiyot", achievements:"Eng yaxshi tahlilchi"},
+  
+  {name:"Madina G‘aniyeva", position:"Tasviriy san’at o‘qituvchisi", cv:"San’at yo‘nalishi bitiruvchisi", courses:"Rasm chizish, Dizayn", achievements:"Ko‘rgazma g‘olibi"},
+  
+  {name:"Rustam Jo‘rayev", position:"Jismoniy tarbiya o‘qituvchisi", cv:"Sport fanlari bo‘yicha mutaxassis", courses:"Fitness, Mashg‘ulotlar", achievements:"Yilning eng yaxshi murabbiyi"}
 ];
 
 // Get stored teachers
@@ -134,10 +145,10 @@ teachers.forEach((t, index) => {
       
       <div class="teacher-info">
         <h3>${t.name}</h3>
-        <p><span class="label">Position:</span> ${t.position}</p>
+        <p><span class="label">Unvon:</span> ${t.position}</p>
         <p><span class="label">CV:</span> ${t.cv}</p>
-        <p><span class="label">Courses:</span> ${t.courses}</p>
-        <p><span class="label">Achievements:</span> ${t.achievements}</p>
+        <p><span class="label">Fanlar:</span> ${t.courses}</p>
+        <p><span class="label">Yutuqlar:</span> ${t.achievements}</p>
       </div>
     </div>
   `;
